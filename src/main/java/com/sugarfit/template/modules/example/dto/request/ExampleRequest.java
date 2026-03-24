@@ -1,6 +1,7 @@
 package com.sugarfit.template.modules.example.dto.request;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -18,6 +19,7 @@ public class ExampleRequest {
     private String userId;
 
     @NotNull(message = "must not be null")
-    @Schema(description = "Sample numeric value to process", example = "42")
+    @Min(value = 1, message = "must be greater than or equal to 1")
+    @Schema(description = "Sample numeric value to process", example = "42", minimum = "1")
     private Integer value;
 }

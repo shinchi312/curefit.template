@@ -13,6 +13,7 @@ Production-ready Spring Boot starter with clear module boundaries and minimal de
 mvn spring-boot:run
 ```
 Default server port is `8181`.
+Zero-config default: no local Postgres is required. If `DB_URL` is not provided, app boots with in-memory H2.
 
 ### Run with profile
 ```bash
@@ -70,6 +71,7 @@ docker run --rm -p 8181:8181 -e SPRING_PROFILES_ACTIVE=prod sugarfit-service-tem
 - **Feature-first packaging** for maintainability in growing microservices.
 - Every module is split into: `controller`, `dto` (`request`/`response`), `repository`, `service` (interface + implementation), `model`.
 - Added **global exception handling** for predictable API errors.
+- Added input validation for request DTOs (`@NotBlank`, `@NotNull`, `@Min`) with clean `400` JSON errors.
 - Added distributed tracing context propagation with **TraceId/CorrelationId** via filter:
 - `X-Trace-Id` and `X-Correlation-Id` are accepted/generated and returned in response headers.
 - Both IDs are injected into MDC for log correlation across request flow.
