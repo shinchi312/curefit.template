@@ -86,11 +86,14 @@ docker run --rm -p 8181:8181 -e SPRING_PROFILES_ACTIVE=prod sugarfit-service-tem
 
 - `/example` persists requests as a simple demonstration of service + repository wiring.
 - If `DB_URL/DB_USERNAME/DB_PASSWORD` are not provided, service falls back to H2.
+- `/health` is currently exposed for local development and assignment validation.
 - Assignment asks minimal business logic, so focus is on architecture and operability defaults.
 
 ## 4) Future roadmap
 
 - Add structured JSON logging and distributed tracing (OpenTelemetry).
+- Restrict `/health` exposure to trusted monitoring services only (private network, allowlist, or mTLS).
+- Add authentication and authorization layer using JWT (with role/permission-based access control).
 - Add API versioning strategy (`/api/v1`, `/api/v2`) with deprecation policy.
 - Add rate limiting/throttling per client (e.g., Bucket4j or gateway-level controls).
 - Add module-level unit tests and integration tests with Testcontainers.
